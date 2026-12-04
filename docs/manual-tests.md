@@ -19,13 +19,13 @@ Use three windows: **Store**, **A** (normal window) and **B** (private window).
 
 - [x] **Store:** Home → 店家專區 → 首次設定: `DAAN`, the setup code, a new password. The dashboard shows a 6-digit 櫃台驗證碼.
 - [x] **A:** Register `user123` / `user123`.
-- [x] **A:** Home → 到店領見面禮, enter the Store's code. You get a NT$50 coupon.
+- [x] **A:** Home → 到店領見面禮, enter the Store's code. You get a NT$25 coupon.
 - [x] **A:** 我的優惠券 → 我要使用, enter the code. It says 專屬推薦碼已解鎖.
 - [x] **A:** 我的推薦碼 → copy the share text.
-- [x] **B:** Register `ming` / `小明`, open the link from A's share text, claim. You get a NT$100 coupon.
+- [x] **B:** Register `ming` / `小明`, open the link from A's share text, claim. You get a NT$25 coupon.
 - [x] **B:** 我的優惠券 → 我要使用, enter the code. It says 推薦人已收到.
 - [x] **A:** 我的優惠券 has a NT$25 coupon.
-- [x] **Store:** the dashboard shows 總核銷折價券 2 筆, NT$150 total.
+- [x] **Store:** the dashboard shows 總核銷折價券 2 筆, NT$50 total.
 
 ## Error checks
 

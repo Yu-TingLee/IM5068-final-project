@@ -22,7 +22,7 @@ export function WelcomePage() {
           <h1 className="text-xl font-black text-slate-900">到店領見面禮</h1>
         </div>
         <p className="text-xs leading-relaxed text-slate-600">
-          第一次到合作店家？向店員索取櫃台驗證碼，即可領取 <strong>50 元見面禮</strong>
+          第一次到合作店家？向店員索取櫃台驗證碼，即可領取 <strong>25 元見面禮</strong>
           。使用見面禮後，您就會成為這家店的推薦夥伴，獲得專屬推薦碼！
         </p>
       </div>
@@ -51,7 +51,7 @@ export function WelcomePage() {
         </div>
       ) : (
         <div className="rounded-3xl border border-amber-200 bg-white p-5 shadow-md">
-          <CounterCodeForm submitLabel="領取 50 元見面禮" onSubmit={handleSubmit} />
+          <CounterCodeForm submitLabel="領取 25 元見面禮" onSubmit={handleSubmit} />
           <p className="mt-4 border-t border-gray-100 pt-3 text-[11px] text-slate-500">
             • 驗證碼每 10 分鐘更新一次。每位會員在同一家店家限領一次新客優惠券。
           </p>

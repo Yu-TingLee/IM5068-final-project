@@ -27,11 +27,11 @@ COUPON_LIFETIME = timedelta(days=90)
 MAX_UNUSED_COUPONS = 15
 COUNTER_CODE_WINDOW = timedelta(minutes=10)
 
-WELCOME_FACE_VALUE = 50
+WELCOME_FACE_VALUE = 25
 WELCOME_MIN_SPEND = 100
-REFERRAL_FACE_VALUE = 100
+REFERRAL_FACE_VALUE = 25
 REFERRAL_MIN_SPEND = 500
-REWARD_PERCENT = 25
+REWARD_FACE_VALUE = 25
 REWARD_MIN_SPEND = 200
 
 PLATFORM_FEE_PERCENT = 19
@@ -201,7 +201,7 @@ def redeem_coupon(
             referrer,
             store,
             "reward",
-            coupon.face_value * REWARD_PERCENT // 100,
+            REWARD_FACE_VALUE,
             REWARD_MIN_SPEND,
         )
         referral.reward_coupon_id = reward.id

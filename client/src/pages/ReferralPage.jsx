@@ -42,7 +42,7 @@ export function ReferralPage() {
 function ShareCard({ referralCode }) {
   const [copied, setCopied] = useState(false);
   const claimUrl = appUrl(`/claim?code=${referralCode.shortCode}`);
-  const shareText = `【好友專屬推薦】推薦你到《${referralCode.storeName}》！輸入我的推薦碼「${referralCode.code}」或短碼「${referralCode.shortCode}」，立即領 100 元折價券！消費還能一起做公益 ❤️ ${claimUrl}`;
+  const shareText = `【好友專屬推薦】推薦你到《${referralCode.storeName}》！輸入我的推薦碼「${referralCode.code}」或短碼「${referralCode.shortCode}」，立即領 25 元折價券！消費還能一起做公益 ❤️ ${claimUrl}`;
 
   const handleCopy = async () => {
     try {
@@ -68,7 +68,7 @@ function ShareCard({ referralCode }) {
           </div>
           <div className="flex items-center gap-1 text-xs font-bold text-amber-300">
             <Sparkles className="h-3.5 w-3.5" />
-            現折 100 元
+            現折 25 元
           </div>
         </div>
 
@@ -102,15 +102,6 @@ function ShareCard({ referralCode }) {
         {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
         {copied ? '已複製！可直接貼在 LINE / IG / FB' : '一鍵複製分享文案與連結'}
       </button>
-      <a
-        href={`https://line.me/R/share?text=${encodeURIComponent(shareText)}`}
-        target="_blank"
-        rel="noreferrer"
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#06C755] py-3.5 text-sm font-bold text-white shadow-md"
-      >
-        <Share2 className="h-4 w-4" />
-        分享給 LINE 好友
-      </a>
     </div>
   );
 }

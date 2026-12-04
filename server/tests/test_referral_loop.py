@@ -65,7 +65,7 @@ def test_welcome_coupon_goes_into_the_wallet_unused(client, register, welcome):
 
     assert coupon["kind"] == "welcome"
     assert coupon["storeCode"] == "DAAN"
-    assert coupon["faceValue"] == 50
+    assert coupon["faceValue"] == 25
     assert coupon["minSpend"] == 100
     assert coupon["status"] == "unused"
     assert client.get("/api/referral-codes", headers=headers).json() == []
@@ -101,7 +101,7 @@ def test_redeeming_the_welcome_coupon_makes_a_partner(client, register, welcome,
 
     assert result["becamePartner"] is True
     assert result["rewardIssued"] is False
-    assert result["charityContributionCents"] == 50
+    assert result["charityContributionCents"] == 25
     [code] = client.get("/api/referral-codes", headers=headers).json()
     assert code["code"] == "大安旅店/阿凱"
     assert code["shortCode"].startswith("LF-")
@@ -116,11 +116,11 @@ def test_full_referral_loop(client, register, make_partner, redeem):
     result = redeem(referee, coupon["id"]).json()
 
     assert coupon["kind"] == "referral"
-    assert coupon["faceValue"] == 100
+    assert coupon["faceValue"] == 25
     assert coupon["minSpend"] == 500
     assert result["rewardIssued"] is True
     assert result["becamePartner"] is True
-    assert result["charityContributionCents"] == 100
+    assert result["charityContributionCents"] == 25
 
     reward = next(
         c for c in client.get("/api/coupons", headers=referrer).json() if c["kind"] == "reward"
@@ -250,10 +250,10 @@ def test_hearts_and_charity_totals(client, register, make_partner, redeem):
     charities = {c["name"]: c for c in client.get("/api/charities").json()}
 
     assert kai["hearts"] == 1
-    assert kai["charityContributionCents"] == 50
+    assert kai["charityContributionCents"] == 25
     assert ming["hearts"] == 1
-    assert ming["charityContributionCents"] == 100
-    assert charities["家扶基金會"]["totalContributionCents"] == 150
+    assert ming["charityContributionCents"] == 25
+    assert charities["家扶基金會"]["totalContributionCents"] == 50
     assert charities["創世基金會"]["totalContributionCents"] == 0
     assert len(charities) == 2
 
@@ -274,9 +274,9 @@ def test_store_dashboard_and_counter_code(client, register, make_partner, redeem
 
     assert wrong.status_code == 401
     assert dashboard["redemptionCount"] == 2
-    assert dashboard["totalAmount"] == 150
-    assert dashboard["platformFeeCents"] == 2850
-    assert dashboard["charityContributionCents"] == 150
+    assert dashboard["totalAmount"] == 50
+    assert dashboard["platformFeeCents"] == 950
+    assert dashboard["charityContributionCents"] == 50
     assert dashboard["refereeCount"] == 1
     assert [r["customerDisplayName"] for r in dashboard["redemptions"]] == ["小明", "阿凱"]
     assert shown_code["code"] == counter_code("DAAN")

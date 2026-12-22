@@ -1,3 +1,6 @@
+// Shown in page text; keep in sync with the *_FACE_VALUE rules in server/app/rules.py.
+export const COUPON_VALUE = 25;
+
 export const COUPON_KINDS = {
   welcome: {
     label: '見面禮券',

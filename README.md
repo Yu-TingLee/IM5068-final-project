@@ -1,9 +1,21 @@
 # Store Referral App
 
-A web app for store referrals. Customers get coupons at a store or through a friend's referral code, use them at the store, and the referrer earns a reward coupon. Each redemption records a platform fee and a charity contribution. Domain terms are defined in [GLOSSARY.md](GLOSSARY.md).
+A web app for store referrals. Customers get coupons at a store or through a friend's referral code, use them at the store, and the referrer earns a reward coupon.
 
 - `client/`: React + Vite + Tailwind (JavaScript), deployed to GitHub Pages.
 - `server/`: FastAPI + SQLite (Python, managed with [uv](https://docs.astral.sh/uv/)), run locally and exposed with ngrok.
+
+## How it works
+
+```mermaid
+flowchart TD
+    Visit["Customer visits a store"] --> Welcome["Gets a welcome coupon"]
+    Welcome -->|"uses it at the store"| Partner["Unlocks a referral code"]
+    Partner -->|"shares it"| Friend["Friend claims a referral coupon"]
+    Friend -->|"uses it at the store"| Redeemed["Coupon redeemed"]
+    Redeemed --> Reward["Referrer gets a reward coupon"]
+    Redeemed -->|"friend can now refer others"| Partner
+```
 
 ## Architecture
 
@@ -18,18 +30,6 @@ flowchart LR
 ```
 
 The frontend is static files on GitHub Pages and stays online. The server and database run on the MacBook, and ngrok gives them a public HTTPS address while they are running. Pushing changes in `client/` to `main` rebuilds the live frontend; server changes take effect when the server restarts.
-
-Inside the server, a request flows left to right:
-
-```mermaid
-flowchart LR
-    Req["HTTP request"] --> Routes["routes/<br/>read the request"]
-    Routes --> Rules["rules.py<br/>business rules"]
-    Rules --> Models["models.py<br/>tables"]
-    Models --> DB[("SQLite")]
-    Rules --> Security["security.py<br/>hashing, sessions"]
-    Routes --> Views["views.py, schemas.py<br/>JSON response"]
-```
 
 ## Run locally
 

@@ -13,6 +13,7 @@ import {
 import { Link } from 'react-router';
 import { useAuth } from '../auth';
 import { ErrorNotice } from '../components/feedback';
+import { COUPON_VALUE } from '../coupons';
 import { useApi, usePageTitle } from '../hooks';
 
 const TILES = [
@@ -20,7 +21,7 @@ const TILES = [
     to: '/claim',
     icon: Ticket,
     title: '🎟 輸入推薦碼',
-    text: '輸入親友代碼，立即領取 25 元折價券',
+    text: `輸入親友代碼，立即領取 ${COUPON_VALUE} 元折價券`,
     tone: 'rose',
   },
   {
@@ -48,7 +49,7 @@ const TILES = [
     to: '/join',
     icon: Gift,
     title: '🎁 到店領見面禮',
-    text: '在店家櫃台輸入驗證碼，領取 25 元見面禮',
+    text: `在店家櫃台輸入驗證碼，領取 ${COUPON_VALUE} 元見面禮`,
     tone: 'teal',
   },
   {

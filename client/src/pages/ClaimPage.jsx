@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { request } from '../api';
 import { ErrorNotice } from '../components/feedback';
+import { COUPON_VALUE } from '../coupons';
 import { usePageTitle } from '../hooks';
 
 export function ClaimPage() {
@@ -86,7 +87,7 @@ export function ClaimPage() {
               disabled={submitting}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 py-3.5 text-sm font-bold text-white shadow-md disabled:opacity-60"
             >
-              立即領取 25 元折價券
+              立即領取 {COUPON_VALUE} 元折價券
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>

@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 import { useAuth } from '../auth';
 import { ErrorNotice } from '../components/feedback';
+import { Tabs } from '../components/Tabs';
 import { usePageTitle } from '../hooks';
+
+const MODES = [
+  ['signin', '登入'],
+  ['register', '註冊'],
+];
 
 const INPUT_CLASS =
   'w-full rounded-xl border border-amber-300 bg-amber-50/50 px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-rose-400 focus:outline-none';
@@ -21,6 +27,11 @@ export function SignInPage() {
   if (customer) return <Navigate to={next} replace />;
 
   const update = (field) => (event) => setForm({ ...form, [field]: event.target.value });
+
+  const changeMode = (value) => {
+    setMode(value);
+    setError(null);
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -49,26 +60,7 @@ export function SignInPage() {
       </div>
 
       <div className="rounded-3xl border border-amber-200 bg-white p-5 shadow-md">
-        <div className="mb-4 flex rounded-2xl bg-slate-200/70 p-1 text-xs font-semibold">
-          {[
-            ['signin', '登入'],
-            ['register', '註冊'],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => {
-                setMode(value);
-                setError(null);
-              }}
-              className={`flex-1 rounded-xl py-2 transition ${
-                mode === value ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-600'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <Tabs options={MODES} value={mode} onChange={changeMode} />
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <label className="block">

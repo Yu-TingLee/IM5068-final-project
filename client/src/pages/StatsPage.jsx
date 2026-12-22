@@ -1,6 +1,7 @@
 import { Award, Gift, TrendingUp, Users } from 'lucide-react';
 import { Link } from 'react-router';
 import { ErrorNotice, Loading } from '../components/feedback';
+import { COUPON_VALUE } from '../coupons';
 import { formatDateTime } from '../format';
 import { useApi, usePageTitle } from '../hooks';
 
@@ -51,7 +52,7 @@ export function StatsPage() {
               帶來 <span className="text-2xl text-amber-200">{sum('redeemCount')}</span> 位新客！
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-amber-100">
-              每當被推薦親友首次完成核銷，您將獲得 25 元感謝折價券，無累積上限！
+              每當被推薦親友首次完成核銷，您將獲得 {COUPON_VALUE} 元感謝折價券，無累積上限！
             </p>
           </div>
 

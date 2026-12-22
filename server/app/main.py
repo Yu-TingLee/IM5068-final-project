@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import CLIENT_ORIGINS
 from app.db import Base, engine
-from app.routes import admin, auth, customer, public
+from app.routes import auth, customer, public, store
 from app.rules import DomainError
 
 
@@ -31,5 +31,5 @@ def handle_domain_error(_request: Request, error: DomainError):
     return JSONResponse({"error": error.code}, status_code=error.status)
 
 
-for router in (auth.router, customer.router, public.router, admin.router):
+for router in (auth.router, customer.router, public.router, store.router):
     app.include_router(router)

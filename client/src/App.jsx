@@ -9,7 +9,7 @@ import { HomePage } from './pages/HomePage';
 import { ReferralPage } from './pages/ReferralPage';
 import { SignInPage } from './pages/SignInPage';
 import { StatsPage } from './pages/StatsPage';
-import { StoreAdminPage } from './pages/StoreAdminPage';
+import { StoreAdminPage } from './pages/store/StoreAdminPage';
 import { WalletPage } from './pages/WalletPage';
 import { WelcomePage } from './pages/WelcomePage';
 

@@ -5,6 +5,7 @@ import { request } from '../api';
 import { useAuth } from '../auth';
 import { ErrorNotice, Loading } from '../components/feedback';
 import { CounterCodeForm } from '../components/CounterCodeForm';
+import { Tabs } from '../components/Tabs';
 import { formatCents, formatDate, formatDateTime } from '../format';
 import { COUPON_KINDS } from '../coupons';
 import { useApi, usePageTitle } from '../hooks';
@@ -53,19 +54,11 @@ export function WalletPage() {
         </Link>
       </div>
 
-      <div className="mb-4 flex rounded-2xl bg-slate-200/70 p-1 text-xs font-semibold">
-        {TABS.map(([value, label]) => (
-          <button
-            key={value}
-            onClick={() => setTab(value)}
-            className={`flex-1 rounded-xl py-2 transition ${
-              tab === value ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-600'
-            }`}
-          >
-            {label} ({countBy(value)})
-          </button>
-        ))}
-      </div>
+      <Tabs
+        options={TABS.map(([value, label]) => [value, `${label} (${countBy(value)})`])}
+        value={tab}
+        onChange={setTab}
+      />
 
       <div className="space-y-3.5">
         {visible.length === 0 ? (

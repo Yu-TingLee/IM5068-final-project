@@ -31,23 +31,6 @@ flowchart LR
 
 The frontend is static files on GitHub Pages and stays online. The server and database run on the MacBook, and ngrok gives them a public HTTPS address while they are running. Pushing changes in `client/` to `main` rebuilds the live frontend; server changes take effect when the server restarts.
 
-## Run locally
-
-```bash
-cd server
-uv sync
-uv run python -m app.cli create-store TEST "Test Store" --charity "Test Charity" --password test123
-uv run uvicorn app.main:app --port 8000
-```
-
-```bash
-cd client
-npm install
-npm run dev        # http://localhost:5173
-```
-
-The client calls `http://localhost:8000` unless `VITE_API_URL` is set (see `client/.env.example`).
-
 ## Deploy
 
 1. Expose the server with ngrok, allowing the Pages origin:
@@ -60,8 +43,6 @@ The client calls `http://localhost:8000` unless `VITE_API_URL` is set (see `clie
    `./run.sh` does both in one terminal.
 
 2. In the GitHub repo, set *Settings → Pages → Source* to **GitHub Actions** and add the Actions variable `API_URL` with the ngrok URL. Pushes to `main` that touch `client/` deploy it.
-
-3. Link pages from elsewhere (e.g. a LINE official account menu) with hash routes: `#/claim`, `#/wallet`, `#/referral`, `#/charity`, `#/about`, `#/join`, `#/store`.
 
 ## Stores
 
